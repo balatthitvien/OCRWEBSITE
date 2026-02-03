@@ -1,0 +1,450 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-md: 0 10px 25px -5px rgba(0,0,0,0.05);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    margin: 0;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* ========== HEADER ========== */
+header {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h2 {
+    font-size: 24px;
+    font-weight: 800;
+    background: linear-gradient(to right, #4f46e5, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+}
+
+/* ========== NAV TABS ========== */
+nav {
+    display: flex;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 12px;
+    gap: 4px;
+}
+
+nav button {
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+nav button.active {
+    background: white;
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ========== LAYOUT ========== */
+.layout {
+    display: grid;
+    grid-template-columns: 280px 1fr 280px;
+    gap: 32px;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* ========== SIDEBARS ========== */
+.sidebar {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 28px;
+    height: fit-content;
+    box-shadow: var(--shadow-md);
+}
+
+.sidebar h4 {
+    margin-top: 0;
+    font-size: 20px; /* Tiêu đề lớn hơn */
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--primary-soft);
+    padding-bottom: 10px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar li {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+/* ========== MAIN CONTENT ========== */
+.content {
+    display: none;
+    background: var(--card-bg);
+    border-radius: 24px;
+    border: 1px solid var(--border-color);
+    padding: 32px;
+    box-shadow: var(--shadow-md);
+    min-height: 600px;
+}
+
+.content.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--text-main);
+}
+
+/* ========== FORM ELEMENTS ========== */
+.file-drop-area {
+    border: 2px dashed #cbd5e1;
+    border-radius: 16px;
+    background: #f8fafc;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    display: block;
+    margin-bottom: 24px;
+}
+
+.file-drop-area:hover {
+    border-color: var(--primary);
+    background: #f0f4ff;
+}
+
+textarea {
+    width: 100%;
+    min-height: 200px;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: #fdfdfd;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    resize: vertical;
+}
+
+button.primary-btn {
+    position: relative;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    border-radius: 12px;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1); /* Chuyển động mượt mà hơn */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    overflow: hidden;
+}
+
+button.primary-btn:hover {
+    transform: translateY(-3px); /* Bay lên một chút */
+    filter: brightness(1.1);
+}
+button.primary-btn:active {
+    transform: translateY(1px); /* Lún xuống */
+    filter: brightness(0.9);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2); /* Tạo cảm giác bóng đổ bên trong */
+}
+/* Hide Anime GIFs if they clutter - set display block if you want them back */
+.anime-decor { display: none; }
+
+@media (max-width: 1100px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+}
+.feature {
+    display: flex;
+    flex-direction: column; /* Xếp chồng icon và text */
+    gap: 8px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.feature:last-child {
+    border-bottom: none;
+}
+
+/* Icon và Tiêu đề cùng hàng */
+.feature-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.feature-header span {
+    font-size: 24px; /* Icon to rõ */
+}
+
+.feature-header strong {
+    font-size: 17px; /* Chữ tiêu đề to ra */
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+/* Phần mô tả chi tiết */
+.feature-detail {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin: 0;
+    padding-left: 2px;
+}
+/* Thêm biến màu bổ sung cho các loại nút */
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --success: #10b981;
+    --success-hover: #059669;
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --bg-control: #f8fafc;
+    /* ... các biến cũ giữ nguyên ... */
+}
+
+/* Tinh chỉnh phần chọn ngôn ngữ và controls */
+.controls {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    margin: 32px 0; /* Tăng khoảng cách trên dưới để không bị sát */
+}
+
+.controls label {
+    font-weight: 700;
+    color: var(--text-main);
+    font-size: 15px;
+}
+
+select {
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-control);
+    color: var(--text-main);
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s;
+}
+
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* Nút bấm Đa sắc thái */
+button.primary-btn {
+    background: var(--primary);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+    transition: all 0.3s ease;
+}
+
+button.primary-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(79, 70, 229, 0.3);
+}
+
+/* Màu cho các nút cụ thể */
+#startOCR { background: var(--success); box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2); }
+#startOCR:hover { background: var(--success-hover); }
+
+#stopOCR { background: var(--danger); box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2); }
+#stopOCR:hover { background: var(--danger-hover); }
+
+#exportImagePDF, #exportCameraPDF {
+    background: #4286f2; /* Màu tối sang trọng cho nút xuất file */
+}
+
+/* Khoảng cách cho phần kết quả textarea */
+textarea {
+    margin-top: 24px;
+    border: 1px solid var(--border-color);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+/* Container danh sách file */
+.pdf-file-list {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Từng dòng file PDF */
+.pdf-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.pdf-item:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-soft);
+}
+
+/* Tên file */
+.pdf-name {
+    font-weight: 600;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+}
+
+/* Icon PDF giả lập trước tên file */
+.pdf-name::before {
+    content: "📄";
+    font-size: 18px;
+}
+
+/* Khu vực chứa các nút/thanh bar bên phải */
+.pdf-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 220px; /* Cố định độ rộng để không bị nhảy khi đổi trạng thái */
+    justify-content: flex-end;
+}
+
+/* Màu sắc riêng cho các nút trong PDF OCR */
+.btn-convert {
+    background: var(--primary) !important;
+    color: white;
+    box-shadow: 0 4px 0px #3730a3; /* Tạo lớp đế dày để khi nhấn lún xuống thấy rõ */
+}
+.btn-convert:active {
+    box-shadow: 0 0px 0px #3730a3 !important; /* Mất lớp đế khi nhấn */
+    transform: translateY(3px) !important; /* Lún xuống bằng đúng độ dày của đế */
+}
+.btn-download {
+    background: var(--success) !important;
+    color: white;
+    box-shadow: 0 4px 0px #065f46; /* Đế màu xanh đậm hơn */
+}
+
+.btn-download:active {
+    box-shadow: 0 0px 0px #065f46 !important;
+    transform: translateY(3px) !important;
+}
+
+/* Nút Delete (Xóa/Hủy) */
+.btn-delete {
+    background: #f8fafc !important;
+    color: var(--danger) !important;
+    border: 1px solid #fee2e2 !important;
+    box-shadow: 0 2px 0px #f1f5f9;
+}
+
+.btn-delete:active {
+    box-shadow: 0 0px 0px #f1f5f9 !important;
+    transform: translateY(1px) !important;
+}
+
+/* Cấu trúc Thanh Progress Bar */
+.progress-container {
+    width: 140px;
+    height: 12px;
+    background: #f1f5f9;
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--border-color);
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #818cf8);
+    width: 0%; /* Sẽ thay đổi bằng JS */
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-right: 8px;
+}
+button.primary-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+button.primary-btn:hover::after {
+    opacity: 1;
+}

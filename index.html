@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OCR Application</title>
+
+    <link rel="stylesheet" href="page.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <script defer src="page.js"></script>
+   
+
+</head>
+<body>
+
+    <div class="anime-decor gif-left">
+        <img src="https://i.pinimg.com/originals/04/4d/12/044d12b83f0f1aa1012563a4701b0531.gif" alt="anime-left">
+    </div>
+
+    <div class="anime-decor gif-right">
+        <img src="https://media.tenor.com/KOQYL00kmYEAAAAi/happy-holidays.gif" alt="anime-right">
+    </div>
+    <div class="anime-bg"></div>
+
+    <div class="app-container">
+        <header>
+            <h2>OCR</h2>
+            <nav>
+                <button id="btnImage" class="active">🖼️ Image OCR</button>
+                <button id="btnCamera">📷 Webcam OCR</button>
+                <button id="btnPDF">📄 PDF OCR</button>
+            </nav>
+        </header>
+
+        <main class="layout">
+
+            <!-- LEFT SIDEBAR -->
+            <aside class="sidebar left">
+                <h4>📘 Hướng dẫn nhanh</h4>
+                <ul>
+                    <li>🖼️ Image OCR: đọc chữ từ ảnh</li>
+                    <li>📷 Webcam OCR: nhận dạng realtime</li>
+                    <li>📄 PDF OCR: nhiều trang</li>
+                    <li>🌐 Chọn đúng ngôn ngữ</li>
+                    <li>⬇️ Xuất PDF</li>
+                </ul>
+            </aside>
+            <div class="content-wrapper">
+                <section id="imageOCR" class="content active">
+
+                    <h3 class="section-title">Image OCR</h3>
+                
+                    <div class="controls center">
+                        <label>Ngôn ngữ:</label>
+                        <select id="lang">
+                            <option value="eng">English</option>
+                            <option value="vie">Tiếng Việt</option>
+                        </select>
+                    </div>
+                
+                    <!-- DROP FILE AREA -->
+                    <label class="file-drop-area">
+                        <div class="drop-content">
+                            <strong>Drop image here</strong>
+                            <p>or click to upload (PNG, JPG)</p>
+                        </div>
+                        <input type="file" id="fileIn" accept="image/*">
+                    </label>
+                
+                    <div class="preview-box">
+                        <img id="preview" alt="">
+                    </div>
+                
+                    <textarea id="imageTextOut" placeholder="Kết quả OCR..."></textarea>
+                
+                    <div class="center">
+                        <button id="exportImagePDF">Xuất PDF</button>
+                    </div>
+                
+                </section>
+                
+            
+        
+        <section id="cameraOCR" class="content">
+        
+            <h3 class="section-title">Webcam OCR</h3>
+            <div class="controls center">
+                <label>Chọn camera:</label>
+                <select id="cameraSelect"></select>
+            </div>
+            
+            <video id="camera" autoplay></video>
+        
+            <div class="controls center">
+                <button id="startOCR">▶ Start OCR</button>
+                <button id="stopOCR">⏹ Stop OCR</button>
+                <span id="camStatus">Idle</span>
+            </div>
+        
+            <textarea id="cameraTextOut" placeholder="Kết quả OCR real-time..."></textarea>
+        
+            <div class="center">
+                <button id="exportCameraPDF">Xuất PDF</button>
+            </div>
+        
+        </section>
+        <section id="pdfOCR" class="content">
+        
+            <h3 class="section-title">PDF OCR Nhiều trang</h3>
+        
+            <!-- Language select -->
+            <div class="controls center">
+                <label>Ngôn ngữ:</label>
+                <select id="pdfLang">
+                    <option value="eng">English</option>
+                    <option value="vie">Tiếng Việt</option>
+                    <option value="vie+eng">Việt + Anh</option>
+                </select>
+            </div>
+        
+            <!-- Upload PDF -->
+            <div class="center">
+                <label class="file-drop-area">
+                    <div class="drop-content">
+                        <strong>Drop PDF here</strong>
+                        <p>or click to upload (PDF)</p>
+                    </div>
+                    <input type="file" id="pdfFile" accept="application/pdf" multiple>
+                </label>
+            </div>
+        
+            <!-- File list -->
+            <div class="pdf-file-list" id="pdfFileList">
+                <!-- File item template (JS render) -->
+                <!--
+                <div class="pdf-item">
+                    <span class="pdf-name">document.pdf</span>
+        
+                    <div class="pdf-actions">
+                        <button class="btn-convert">Convert</button>
+                        <button class="btn-delete">Delete</button>
+                    </div>
+                </div>
+                -->
+            </div>
+        
+        </section>
+            </div>
+        
+            <aside class="sidebar right">
+                <h4>✨ Tính năng nổi bật</h4>
+            
+                <div class="feature">
+                    <div class="feature-header">
+                        <span>⚡</span>
+                        <strong>Siêu tốc & Chính xác</strong>
+                    </div>
+                    <p class="feature-detail">Sử dụng lõi Tesseract.js thế hệ mới giúp nhận diện chữ viết từ ảnh chỉ trong vài giây với độ chính xác cao.</p>
+                </div>
+            
+                <div class="feature">
+                    <div class="feature-header">
+                        <span>📑</span>
+                        <strong>Quản lý PDF đa trang</strong>
+                    </div>
+                    <p class="feature-detail">Dễ dàng tải lên các tệp PDF dài. Hệ thống tự động tách trang và trích xuất toàn bộ nội dung văn bản cho bạn.</p>
+                </div>
+            
+                <div class="feature">
+                    <div class="feature-header">
+                        <span>🎥</span>
+                        <strong>Webcam Real-time</strong>
+                    </div>
+                    <p class="feature-detail">Chế độ quét trực tiếp từ camera. Chỉ cần đưa tài liệu trước ống kính, chữ sẽ tự động hiện lên khung văn bản.</p>
+                </div>
+            
+                <div class="feature">
+                    <div class="feature-header">
+                        <span>🔒</span>
+                        <strong>Bảo mật tuyệt đối</strong>
+                    </div>
+                    <p class="feature-detail">Dữ liệu của bạn không được gửi lên máy chủ. Mọi quy trình xử lý OCR đều diễn ra ngay trên trình duyệt của bạn.</p>
+                </div>
+            </aside>
+        </main>
+        
+      
+     
+
+
+
+
+</body>
+</html>
