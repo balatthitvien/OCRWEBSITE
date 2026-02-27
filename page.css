@@ -111,7 +111,7 @@ nav button.active {
 }
 
 .sidebar li {
-    font-size: 13.5px;
+    font-size: 20spx;
     color: var(--text-muted);
     padding: 10px 0;
     border-bottom: 1px dashed var(--border-color);
@@ -447,4 +447,10 @@ button.primary-btn::after {
 
 button.primary-btn:hover::after {
     opacity: 1;
+}
+#camera {
+    width: 100%;
+    max-width: 800px;   /* Giới hạn tối đa */
+    height: auto;
+    border-radius: 10px;
 }

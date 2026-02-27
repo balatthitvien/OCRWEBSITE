@@ -62,7 +62,7 @@ const startBtn = document.getElementById("startOCR");
 const stopBtn = document.getElementById("stopOCR");
 const camStatus = document.getElementById("camStatus");
 const cameraSelect = document.getElementById("cameraSelect");
-
+const ocrIntervalSelect = document.getElementById("ocrIntervalSelect");
 let currentStream = null;
 let ocrInterval = null;
 
@@ -109,35 +109,58 @@ cameraSelect.onchange = () => startCamera(cameraSelect.value);
 /***********************
  * WEBCAM OCR CONTROL
  ***********************/
-startBtn.onclick = () => {
-    if (ocrInterval) return;
+let isRunning = false;
+let intervalTime = 5000;
 
-    camStatus.textContent = "🔍 OCR đang chạy...";
+startBtn.onclick = () => {
+    intervalTime = parseInt(ocrIntervalSelect.value);
+
+    if (isRunning) return;
+
+    isRunning = true;
+    camStatus.textContent = `🔍 OCR mỗi ${intervalTime / 1000} giây`;
     cameraTextOut.value = "";
 
-    ocrInterval = setInterval(async () => {
-        if (camera.videoWidth === 0) return;
-
-        const canvas = document.createElement("canvas");
-        canvas.width = camera.videoWidth;
-        canvas.height = camera.videoHeight;
-        canvas.getContext("2d").drawImage(camera, 0, 0);
-
-        const result = await Tesseract.recognize(
-            canvas,
-            "vie+eng"
-        );
-
-        cameraTextOut.value = result.data.text || "";
-    }, 1000); // 7 giây / lần
+    runCameraLoop();
 };
 
 stopBtn.onclick = () => {
-    clearInterval(ocrInterval);
-    ocrInterval = null;
+    isRunning = false;
     camStatus.textContent = "⏹ Đã dừng";
 };
 
+async function runCameraLoop() {
+    if (!isRunning) return;
+
+    if (camera.videoWidth === 0) {
+        setTimeout(runCameraLoop, intervalTime);
+        return;
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.width = camera.videoWidth;
+    canvas.height = camera.videoHeight;
+
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(camera, 0, 0);
+
+    const result = await Tesseract.recognize(
+        canvas,
+        "vie+eng"
+    );
+
+    cameraTextOut.value = result.data.text || "";
+
+    // Đợi xong mới chờ tiếp
+    setTimeout(runCameraLoop, intervalTime);
+}
+
+ocrIntervalSelect.onchange = () => {
+    intervalTime = parseInt(ocrIntervalSelect.value);
+    if (isRunning) {
+        camStatus.textContent = `🔍 OCR mỗi ${intervalTime / 1000} giây`;
+    }
+};
 /***********************
  * COMMON HELPERS
  ***********************/
