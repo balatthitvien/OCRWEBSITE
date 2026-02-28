@@ -161,6 +161,26 @@ ocrIntervalSelect.onchange = () => {
         camStatus.textContent = `🔍 OCR mỗi ${intervalTime / 1000} giây`;
     }
 };
+function exportWebcamPDF() {
+    const text = cameraTextOut.value;
+
+    if (!text.trim()) {
+        alert("Chưa có nội dung OCR từ webcam");
+        return;
+    }
+
+    pdfMake.createPdf({
+        pageSize: "A4",
+        pageMargins: [40, 60, 40, 60],
+        content: [
+            {
+                text: text,
+                fontSize: 12
+            }
+        ]
+    }).download(`webcam_ocr_${Date.now()}.pdf`);
+}
+document.getElementById("exportCameraPDF").onclick = exportWebcamPDF;
 /***********************
  * COMMON HELPERS
  ***********************/

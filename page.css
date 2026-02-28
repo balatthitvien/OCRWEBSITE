@@ -455,3 +455,10 @@ button.primary-btn:hover::after {
     height: auto;
     border-radius: 10px;
 }
+#preview {
+    width: 100%;
+    max-width: 800px;   /* Giới hạn kích thước tối đa */
+    height: auto;
+    border-radius: 10px;
+    object-fit: contain; /* Giữ nguyên tỷ lệ ảnh */
+}
